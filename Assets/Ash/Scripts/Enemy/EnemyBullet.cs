@@ -19,7 +19,7 @@ namespace Brackeys
         void Start()
         {
             rb = GetComponent<Rigidbody2D>();
-            rb.velocity = transform.right * speed;
+            rb.linearVelocity = transform.right * speed;
         }
 
         private void OnTriggerEnter2D(Collider2D other)
@@ -43,7 +43,7 @@ namespace Brackeys
 
         IEnumerator ImpactThenDestroy()
         {
-            rb.velocity = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
             sourceParticle.SetActive(false);
             trail.SetActive(false);
             impactParticles.Play();
