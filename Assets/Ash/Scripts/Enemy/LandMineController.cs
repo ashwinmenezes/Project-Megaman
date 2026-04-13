@@ -36,6 +36,12 @@ public class LandMineController : MonoBehaviour
         collider2D = GetComponent<Collider2D>();
         renderer = GetComponent<Renderer>();
         //particleSystem = GetComponent<ParticleSystem>();
+        
+        // Ensure particle system is stopped initially
+        if (particleSystem != null && particleSystem.isPlaying)
+        {
+            particleSystem.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        }
 
         maxRingScale = ringMax.transform.localScale;
     }

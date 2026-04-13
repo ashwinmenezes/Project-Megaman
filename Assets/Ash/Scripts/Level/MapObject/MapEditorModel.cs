@@ -20,11 +20,12 @@ public static class MapEditorModel
      */
     public static void Register(MapObject mapObject)
     {
-        try
-        {
-            map.Add(GetKey(mapObject), mapObject);
-        }
-        catch { };
+        MapObjectKey key = GetKey(mapObject);
+        // Replace if already exists, otherwise add
+        if (map.ContainsKey(key))
+            map[key] = mapObject;
+        else
+            map.Add(key, mapObject);
     }
 
     /**

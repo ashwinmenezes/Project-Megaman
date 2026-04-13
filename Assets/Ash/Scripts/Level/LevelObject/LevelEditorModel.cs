@@ -20,7 +20,12 @@ public static class LevelEditorModel
      */
     public static void Register(LevelObject mapObject)
     {
-        map.Add(GetKey(mapObject), mapObject);
+        LevelObjectKey key = GetKey(mapObject);
+        // Replace if already exists, otherwise add
+        if (map.ContainsKey(key))
+            map[key] = mapObject;
+        else
+            map.Add(key, mapObject);
     }
 
     /**
